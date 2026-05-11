@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solution Scout &amp; Strategist — Compass Advisory</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F7F9FB;
+    color: #2C2C2A;
+    line-height: 1.6;
+  }
+
+  /* ── Hero / Header ── */
+  .hero {
+    background: #0D1B3E;
+    padding: 3.5rem 2rem 2.5rem;
+    border-bottom: 4px solid #C9A84C;
+  }
+  .hero-inner { max-width: 820px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: #9FD6C8;
+    max-width: 640px;
+    line-height: 1.75;
+  }
+
+  /* ── Main content ── */
+  .main { max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+  /* ── Section label ── */
+  .slabel {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1A7A8A;
+    margin-bottom: 1rem;
+  }
+
+  /* ── Divider ── */
+  .hr { border: none; border-top: 1px solid #E0E6EB; margin: 2rem 0; }
+
+  /* ── Two role cards ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 2rem;
+  }
+  .phase-card {
+    background: #fff;
+    border: 1px solid #E0E6EB;
+    border-radius: 10px;
+    padding: 1.2rem 1.3rem;
+    border-top: 3px solid #1A7A8A;
+  }
+  .phase-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #EEF2F5;
+    color: #5F5E5A;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .phase-title { font-size: 15px; font-weight: 700; color: #0D1B3E; margin-bottom: 6px; }
+  .phase-desc { font-size: 13px; color: #5F5E5A; line-height: 1.65; }
+
+  /* ── Three scouting arc cards ── */
+  .vgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 2rem;
+  }
+  .vcard {
+    background: #fff;
+    border: 1px solid #E0E6EB;
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem;
+  }
+  .vcard-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #C9A84C;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .vcard-title { font-size: 13.5px; font-weight: 700; color: #0D1B3E; margin-bottom: 5px; }
+  .vcard-desc { font-size: 12.5px; color: #5F5E5A; line-height: 1.6; }
+
+  /* ── Signals grid ── */
+  .pgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .pitem {
+    background: #EEF2F5;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 13px;
+    color: #5F5E5A;
+    line-height: 1.6;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .pitem-dot { color: #C9A84C; font-weight: 700; font-size: 17px; flex-shrink: 0; line-height: 1.3; }
+
+  /* ── Deliverables list ── */
+  .olist { list-style: none; margin-bottom: 2rem; }
+  .olist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #E0E6EB;
+    font-size: 13.5px;
+    color: #2C2C2A;
+    line-height: 1.55;
+  }
+  .olist li:last-child { border-bottom: none; }
+  .olist-arrow { color: #1A7A8A; font-weight: 700; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .olist li b { color: #0D1B3E; }
+
+  /* ── Credentials grid ── */
+  .cred-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .cred-item {
+    background: #EEF2F5;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid #1A7A8A;
+  }
+  .cred-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1A7A8A;
+    margin-bottom: 4px;
+  }
+  .cred-val { font-size: 12.5px; color: #2C2C2A; line-height: 1.5; }
+
+  /* ── Why RSR ── */
+  .why-box {
+    border-left: 4px solid #1A7A8A;
+    background: #EEF2F5;
+    padding: 1.1rem 1.3rem;
+    font-size: 13.5px;
+    color: #5F5E5A;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* ── Tagline ── */
+  .tagline-block {
+    background: #0D1B3E;
+    border-radius: 10px;
+    border-bottom: 4px solid #C9A84C;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .tagline-big {
+    font-size: 16px;
+    font-style: italic;
+    color: #ffffff;
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+  .tagline-attr { font-size: 11.5px; color: #C9A84C; }
+
+  /* ── Contact section ── */
+  .contact-section {
+    background: #0D1B3E;
+    border-top: 4px solid #C9A84C;
+    padding: 2rem;
+    margin: 0 -2rem -2.5rem;
+  }
+  .contact-inner { max-width: 820px; margin: 0 auto; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 1rem;
+  }
+  .contact-item { }
+  .contact-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 5px;
+  }
+  .contact-val { font-size: 13px; color: #9FD6C8; line-height: 1.55; }
+  .contact-val a { color: #9FD6C8; text-decoration: none; border-bottom: 1px solid #1A7A8A; }
+  .contact-val a:hover { color: #C9A84C; border-color: #C9A84C; }
+  .contact-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #1A7A8A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: #5F5E5A;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .two-col, .vgrid, .pgrid, .cred-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    .main { padding: 2rem 1.25rem; }
+    .contact-section { padding: 2rem 1.25rem; margin: 0 -1.25rem -2rem; }
+    .contact-footer { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO HEADER
+════════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Compass Advisory &nbsp;·&nbsp; Advisory Identity</div>
+    <h1>Solution Scout &amp; Strategist</h1>
+    <p class="hero-sub">Every founder carries a problem they cannot fully solve — not because the answer does not exist, but because they are too close to the question to see it clearly. The Solution Scout goes looking. The Strategist turns what is found into a plan that can actually be executed.</p>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- Two roles -->
+  <div class="slabel">The two roles in one engagement</div>
+  <div class="two-col">
+    <div class="phase-card">
+      <div class="phase-tag">Role One</div>
+      <div class="phase-title">The Scout</div>
+      <p class="phase-desc">Ranged, cross-domain search for solutions — drawing on 28 years across AI/ML, data science, strategy, and management consulting. The Scout does not stay inside the problem's own frame. The best answer rarely lives there.</p>
+    </div>
+    <div class="phase-card">
+      <div class="phase-tag">Role Two</div>
+      <div class="phase-title">The Strategist</div>
+      <p class="phase-desc">Once the right solution is identified, the Strategist shapes it into a clear, sequenced, executable plan — with the logic, the priorities, and the trade-offs made visible so the founder can act with conviction.</p>
+    </div>
+  </div>
+
+  <!-- Scouting arc -->
+  <div class="slabel">The scouting arc</div>
+  <div class="vgrid">
+    <div class="vcard">
+      <div class="vcard-num">01</div>
+      <div class="vcard-title">Scout the terrain</div>
+      <p class="vcard-desc">Survey the problem from multiple vantage points — technical, commercial, operational, and strategic — before committing to a direction.</p>
+    </div>
+    <div class="vcard">
+      <div class="vcard-num">02</div>
+      <div class="vcard-title">Identify the leverage</div>
+      <p class="vcard-desc">Isolate the one or two interventions that unlock the most value — distinguishing high-leverage moves from busy work that consumes founders.</p>
+    </div>
+    <div class="vcard">
+      <div class="vcard-num">03</div>
+      <div class="vcard-title">Chart the path</div>
+      <p class="vcard-desc">Translate insight into a sequenced strategy — with clear priorities, decision criteria, and the honest trade-offs the founder needs to see.</p>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- Signals -->
+  <div class="slabel">Situations that bring founders here</div>
+  <div class="pgrid">
+    <div class="pitem"><span class="pitem-dot">›</span><span>"We have been stuck on this problem for months. We keep solving the symptom, not the cause."</span></div>
+    <div class="pitem"><span class="pitem-dot">›</span><span>"We have too many options and no way to evaluate them. Everything looks equally plausible."</span></div>
+    <div class="pitem"><span class="pitem-dot">›</span><span>"We need someone who has seen this kind of problem before — in a different domain — and knows what worked."</span></div>
+    <div class="pitem"><span class="pitem-dot">›</span><span>"We have a direction but no plan. We need someone to turn conviction into a sequence we can execute."</span></div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- Deliverables -->
+  <div class="slabel">What the engagement delivers</div>
+  <ul class="olist">
+    <li><span class="olist-arrow">›</span><span><b>Problem Diagnosis</b> — the actual problem, restated with precision, free of the assumptions the team brought in</span></li>
+    <li><span class="olist-arrow">›</span><span><b>Solution Landscape</b> — a mapped set of viable options, each evaluated for fit, feasibility, and risk</span></li>
+    <li><span class="olist-arrow">›</span><span><b>Leverage Assessment</b> — the two or three moves most likely to produce disproportionate results</span></li>
+    <li><span class="olist-arrow">›</span><span><b>Strategic Roadmap</b> — a sequenced plan with priorities, milestones, and explicit trade-offs</span></li>
+    <li><span class="olist-arrow">›</span><span><b>Decision Framework</b> — so the founder can evaluate new information without losing strategic coherence</span></li>
+  </ul>
+
+  <div class="hr"></div>
+
+  <!-- Credentials -->
+  <div class="slabel">Credentials</div>
+  <div class="cred-grid">
+    <div class="cred-item">
+      <div class="cred-label">Academic formation</div>
+      <div class="cred-val">M.Sc. Mathematics (Statistics &amp; OR), IIT Bombay &nbsp;·&nbsp; M.Tech Computer Applications, IIT Delhi</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-label">Corporate depth</div>
+      <div class="cred-val">15 years of corporate IT experience across AI/ML, data science, project management, and strategic advisory</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-label">Industry span</div>
+      <div class="cred-val">28 years post-graduation across multiple IT domains — the cross-domain range that makes scouting genuinely useful</div>
+    </div>
+    <div class="cred-item">
+      <div class="cred-label">Recognition</div>
+      <div class="cred-val">Former NASSCOM DeepTech Mentor &nbsp;·&nbsp; Founder, Compass Advisory &nbsp;·&nbsp; Original researcher in probability and statistical distribution theory</div>
+    </div>
+  </div>
+
+  <!-- Why RSR -->
+  <div class="slabel">Why Ravi Sankar Rani</div>
+  <div class="why-box">
+    A Solution Scout is only as useful as the range of terrain they have crossed. As a former NASSCOM DeepTech Mentor with 15 years of corporate experience and 28 years spanning AI/ML, data science, strategy, and management consulting across multiple domains, Ravi Sankar Rani has encountered — and worked through — more categories of problem than most advisors operating within a single discipline. He brings IIT-trained statistical rigour to the scouting process and Vedantic clarity of inquiry to the strategy work. He does not arrive with a preferred solution. He arrives with the right questions — and stays until the path is clear.
+  </div>
+
+  <!-- Tagline -->
+  <div class="tagline-block">
+    <div class="tagline-big">"The right solution was always there. It just needed someone willing to go looking — without assumptions about where it would be found."</div>
+    <div class="tagline-attr">Compass Advisory &nbsp;·&nbsp; Ravi Sankar Rani</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONTACT SECTION
+  ════════════════════════════════════════════════════════════ -->
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div class="slabel" style="color:#C9A84C;">Get in touch</div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">Name</div>
+          <div class="contact-val">Ravi Sankar Rani</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Practice</div>
+          <div class="contact-val">Compass Advisory<br>Independent Advisory Practice</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Hyderabad, India</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:rasravisankar@gmail.com">rasravisankar@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Phone</div>
+          <div class="contact-val"><a href="tel:+919177673562">+91 91776 73562</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Advisory Focus</div>
+          <div class="contact-val">Solution Scouting &amp; Strategy<br>for Founders &amp; Enterprises</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Tagline</div>
+          <div class="contact-val">Clarity &nbsp;·&nbsp; Strategy &nbsp;·&nbsp; Pivot &nbsp;·&nbsp; Profit</div>
+        </div>
+      </div>
+      <div class="contact-footer">
+        <span>© Compass Advisory &nbsp;·&nbsp; Ravi Sankar Rani &nbsp;·&nbsp; Hyderabad, India</span>
+        <span>All engagements are independent and confidential</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
